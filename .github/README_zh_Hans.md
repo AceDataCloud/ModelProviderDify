@@ -1,4 +1,4 @@
-<!-- Generated from readme/README_zh_Hans.md by AceDataCloud/Index plans/plugin-readme-audit/render_channel_readmes.py. -->
+<!-- Generated from docs/marketplace-guide.zh-Hans.md by scripts/render_marketplace_guides.py. -->
 
 # Ace Data Cloud 模型供应商：手把手跑通第一个 Dify 工作流
 
@@ -14,7 +14,7 @@
 
 ## 2. 在 Applications 创建独立的 Dify 用途 Key
 
-1. 登录 [Ace Data Cloud → 我的应用](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=modelproviderdify_readme_api_key)，找到 **通用应用**。
+1. 登录 [Ace Data Cloud → 我的应用](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=modelproviderdify_readme_api_key)，找到 **通用应用**。如果卡片上没有 Key，先点击 **创建 API Key**。
 2. 建议为这个 Dify 工作区创建独立 Key：点 **②管理密钥 → 创建**，名称可填 `Dify workspace`。如果已有获授权的 consumer Key，可用图中 **①** 复制所选 Key。
 
 ![复制Key与管理密钥入口](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/3f711095cb4dc317a32e3b6bc1e8659d6a112019/_assets/tutorial/get-api-key-en.png)
