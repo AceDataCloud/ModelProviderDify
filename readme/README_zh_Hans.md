@@ -2,20 +2,20 @@
 
 安装 **Ace Data Cloud**，保存一次供应商 API Key，即可在 LLM 节点选择公开聊天模型，在知识库中选择向量模型，或在对应音频设置中选择语音与转写模型。插件包含完整的公开类型目录，覆盖 GPT、Claude、Gemini、Grok、DeepSeek、GLM、Kimi 等已发布聊天模型，范围不限于 GPT-4.1 mini。已有自定义模型、工作流模型 ID 与工作区默认设置会保留。
 
-**0.0.6 源码更新：**完整目录、Embedding、语音与转写入口属于此版本。请核对工作区已安装版本与[官方市场版本](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud)；源码 PR 或包验证通过不代表已正式上架。本源码版本按当前公开 API 合同包含 103 个聊天、2 个向量、2 个语音合成和 2 个转写模型，共 109 个。此前验证过的市场 0.0.4 只有 GPT-4.1 mini 一个预置模型；源码或本地安装包不代表官方市场已批准。
+**0.0.7 目录更新：**完整目录、Embedding、语音与转写入口属于此版本。请核对工作区已安装版本与[官方市场版本](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud)；源码 PR 或包验证通过不代表已正式上架。0.0.7 版本根据当时的公开目录快照包含 104 个聊天、2 个向量、2 个语音合成和 2 个转写模型，共 110 个。此前验证过的市场 0.0.4 只有 GPT-4.1 mini 一个预置模型；源码或本地安装包不代表官方市场已批准。
 
 [English](https://github.com/AceDataCloud/ModelProviderDify/blob/main/README.md) · [官方市场安装](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) · [源码](https://github.com/AceDataCloud/ModelProviderDify)
 
 ## 1. 安装并配置供应商
 
 1. 在市场确认 **Ace Data Cloud**、作者 **acedatacloud**，点击 **Install** 并选择工作区。打开 **Integrations → Model Provider → Ace Data Cloud**。这是模型供应商，不在 Tools 列表里。
-2. 登录 [Ace Data Cloud → 我的应用](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen&utm_content=modelproviderdify_readme_api_key)。打开**通用应用**。
-3. 复制已有获授权应用的 API Key，或在 **管理密钥 → 创建** 中建立本工作区专用 Key，并设置有效期、API 与用量限制。不要使用平台管理 Token。
+2. 登录 [Ace Data Cloud → 我的应用](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen&utm_content=modelproviderdify_readme_api_key)。找到**通用应用**。
+3. 如果 **通用应用** 卡片上没有 Key，先点击 **创建 API Key**。复制已有获授权应用的 API Key，或在 **管理密钥 → 创建** 中建立本工作区专用 Key；单独创建时按需设置有效期、API 与用量限制。不要使用平台管理 Token。
 4. 在供应商 **Configure** 窗口的保密字段粘贴原始 Token，不加 `Bearer` 或引号，点一次 **Save**。保存只读取 `/v1/models`，不会生成聊天内容或向量。
 
 ![Applications 复制密钥或管理密钥，2026年10月9日历史操作图](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/3f711095cb4dc317a32e3b6bc1e8659d6a112019/_assets/tutorial/get-api-key-en.png)
 
-通用应用 Key 受账号服务权限限制，专用 Key 的范围更窄。设置 Allowed APIs 时，允许 `/v1/models`，以及要使用的 `/v1/chat/completions` `/v1/embeddings`、`/v1/audio/speech` 或 `/v1/audio/transcriptions`。运行前确认权限和余额；保存超时应先检查已有凭据。
+通用应用 Key 受账号服务权限限制，专用 Key 的范围更窄。设置 Allowed APIs 时，允许 `/v1/models`，以及要使用的 `/v1/chat/completions`、`/v1/messages`、`/v1/embeddings`、`/v1/audio/speech` 或 `/v1/audio/transcriptions`。运行前确认权限和余额；保存超时应先检查已有凭据。
 
 ## 2. 选择模型
 
@@ -34,7 +34,7 @@ Dify 原生模型选择器读取已安装插件里的声明。新的官方市场
 
 源码仓库每日执行 **Sync published model catalog**：读取[公开聊天目录](https://platform.acedata.cloud/api/v1/models/)与[模型类型目录](https://platform.acedata.cloud/api/v1/models/catalog/)，生成全部聊天、向量、语音与转写模型声明，检查 SDK 注册和目录覆盖；发现变化后由 Dev bot 创建带版本升级的 PR。源码审核与官方市场审核仍须正常完成。待新版审核期间，也可通过自定义表单添加已支持的新模型。
 
-维护者可用 `python scripts/sync_model_catalog.py --refresh` 刷新完整快照，或用 `python scripts/sync_model_catalog.py --check` 离线检查生成结果。不要手改生成的模型 YAML。
+维护者可用 `python scripts/sync_model_catalog.py --refresh` 刷新完整快照，或用 `python scripts/sync_model_catalog.py --check` 离线检查生成结果。不要手改生成的模型 YAML。`docs/marketplace-guide.*.md` 保留独立的 Marketplace 0.0.4 教程，并通过 `python scripts/render_marketplace_guides.py` 生成 GitHub 视图。
 
 ## 历史工作流示例
 
