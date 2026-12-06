@@ -19,8 +19,6 @@ In Dify, open **Integrations → Model Provider → Ace Data Cloud**.
 
 3. Set an appropriate expiration and usage/API restrictions, then click **Create**. Return to the key list or application card and copy the token. A separate key lets you revoke this integration without rotating other integrations.
 
-![Applications guide: create a separate Dify-purpose API key](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/3f711095cb4dc317a32e3b6bc1e8659d6a112019/_assets/tutorial/create-api-key-en.png)
-
 The Applications illustrations show the existing key-management flow; the pictured Create dialog was cancelled. They are instructions, not evidence that a new key was created. The October 20 acceptance used a previously authorized consumer API credential.
 
 A general-application key can access multiple services your account is entitled to use; a service-specific key is limited to its service. Confirm `gpt-4.1-mini` access and balance before the first run. If you restrict Allowed APIs, permit the unified model listing `/v1/models` and Chat Completions `/v1/chat/completions`. Paste only the token string in Dify, without `Bearer ` or quotation marks. Do not use a platform management token.
