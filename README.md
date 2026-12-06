@@ -2,14 +2,14 @@
 
 Install **Ace Data Cloud**, save one provider API key, and select any published chat model in an LLM node, an embedding model in Knowledge settings, or speech/transcription models in the corresponding audio settings. The complete typed catalog is included in the plugin: GPT, Claude, Gemini, Grok, DeepSeek, GLM, Kimi and other published chat models. It is not limited to GPT-4.1 mini. Existing custom models and workflow model IDs remain supported; upgrading does not change your workspace defaults.
 
-**Catalog update (0.0.7):** the expanded catalog and embedding/audio interfaces are in this version. Check the version installed in your workspace and the [Marketplace entry](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud); a source PR or package test does not mean the official release is published. Version 0.0.7 packages 104 chat, 2 embedding, 2 speech and 2 transcription models (110 total) from its public API catalog snapshot. The previously verified Marketplace 0.0.4 contains only the GPT-4.1 mini preset. Source/local packages are not evidence of official Marketplace acceptance.
+**Catalog and versions:** Source version 0.0.9 includes 104 chat, 2 embedding, 2 speech and 2 transcription presets generated from the public Ace catalog. The published [Dify Marketplace 0.0.4](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) release includes GPT-4.1 mini and supports custom models. Check your installed version for the full preset list.
 
 [Simplified Chinese](https://github.com/AceDataCloud/ModelProviderDify/blob/main/readme/README_zh_Hans.md) · [Install from Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) · [Source](https://github.com/AceDataCloud/ModelProviderDify)
 
 ## 1. Install and authorize the provider
 
 1. Open the Marketplace entry, confirm **Ace Data Cloud** by **acedatacloud**, click **Install**, and select your workspace. Open **Integrations → Model Provider → Ace Data Cloud**. This is a model provider; it does not appear in Tools.
-2. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen&utm_content=modelproviderdify_readme_api_key). Find **General Application**.
+2. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen). Find **General Application**.
 3. If the **General Application** card has no key, select **Create API Key** first. Copy an authorized application API key, or choose **Manage Keys → Create** to make a separate key for this Dify workspace. Set expiry and API/usage restrictions as needed for a separate key. Do not use a platform management token.
 4. In the provider's **Configure** dialog, paste the raw API token into the secret API-key field, without `Bearer` or quotes, and click **Save**. Saving reads `/v1/models` only; it never generates text or embeddings.
 
