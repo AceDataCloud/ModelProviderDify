@@ -19,8 +19,6 @@
 
 3. 设置合适的过期、用量和 API 限制，点 **创建**，再回密钥列表或应用页复制 Token。独立 Key 便于只撤销这一个集成，而不用轮换其他集成的 Key。
 
-![创建独立的Dify Key](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/3f711095cb4dc317a32e3b6bc1e8659d6a112019/_assets/tutorial/create-api-key-en.png)
-
 通用应用 Key 可用于账号有权使用的多个服务；专用 Key 仅限对应服务。首次运行前确认 `gpt-4.1-mini` 权限和余额。启用 Allowed APIs 时，要允许统一模型列表 `/v1/models` 及聊天接口 `/v1/chat/completions`。Dify 只贴 Token 字符串，不加 `Bearer `、引号，也不要用平台管理 Token。
 
 ## 3. 在 Dify 添加模型
