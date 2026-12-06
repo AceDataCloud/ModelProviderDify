@@ -1,5 +1,7 @@
 # Ace Data Cloud 模型供应商：手把手跑通第一个 Dify 工作流
 
+本教程对应当前正式市场版 0.0.4。[0.0.9 作者包](https://github.com/AceDataCloud/ModelProviderDify/releases/tag/v0.0.9)包含 104 个聊天预设及向量、语音模型。工作区允许作者包时，可通过 **Local Package（本地安装包）**安装，然后在 LLM 节点选择 **Ace Data Cloud** 查看聊天预设。
+
 安装 **Ace Data Cloud 模型供应商**，保存 API Key，再选择 **GPT-4.1 mini**。预设已提供接口地址和保守参数，不用手填 Base URL、模型 ID 或能力开关。先完成下方不运行模型的接入步骤；金额汇总工作流是可选的历史示例。
 
 **2026年10月20日真实接入验收：**Dify CE1.17.1正常签名安装 Marketplace **0.0.4** 后，原生凭据保存与实际模型选择通过，没有运行模型。下方公开三张原图和[脱敏验收摘要](https://github.com/AceDataCloud/ModelProviderDify/blob/88bf2f25e5c50a0194aadb9e12ed21aea1d3ea89/_assets/tutorial/native-20261020/acceptance.json)。Applications操作示意图为北京时间10月9日旧图（UTC时间为10月8日），工作流/结果图为10月9日历史实拍。
