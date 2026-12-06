@@ -2,16 +2,25 @@
 
 Use Ace Data Cloud chat, embedding and audio models in Dify. Add your API key under **Model Provider**, then select a model in an LLM node, Knowledge settings or the audio settings.
 
-The full catalog in [GitHub Releases](https://github.com/AceDataCloud/ModelProviderDify/releases/latest) includes 104 chat, 2 embedding, 2 text-to-speech and 2 speech-to-text presets. The current signed Marketplace package has the GPT-4.1 mini preset and supports adding a custom chat model.
-
 [Simplified Chinese](https://github.com/AceDataCloud/ModelProviderDify/blob/main/readme/README_zh_Hans.md) · [Install from Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) · [Download workflow](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/main/docs/quickstart.dify.yml)
 
 ## 1. Install and authorize the provider
 
-1. Install [Ace Data Cloud](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) from Dify Marketplace. To use an author package, open **Plugins → Install Plugins → Local Package**. Then open **Integrations → Model Provider → Ace Data Cloud**.
-2. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen). Find **General Application**. If it is missing, select **Initialize General Application**.
-3. If the **General Application** card has no key, select **Create API Key** first. Copy an authorized application API key, or choose **Manage Keys → Create** to make a separate key for this Dify workspace. Set expiry and API/usage restrictions as needed for a separate key. Do not use a platform management token.
-4. In the provider's **Configure** dialog, paste the raw API token into the secret API-key field, without `Bearer` or quotes, and click **Save**. Saving reads `/v1/models` only; it never generates text or embeddings.
+### Install from Dify Marketplace
+
+Open [Ace Data Cloud](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) in Dify Marketplace, select **Install**, and choose your workspace. The Marketplace package includes the GPT-4.1 mini preset and supports adding a custom chat model.
+
+### Install a local package
+
+If your workspace allows local packages, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/ModelProviderDify/releases/latest). In Dify, choose **Plugins → Install Plugins → Local Package** and upload the file. This package includes the full catalog with 104 chat, 2 embedding, 2 text-to-speech and 2 speech-to-text presets.
+
+### Configure the model provider
+
+Open **Integrations → Model Provider → Ace Data Cloud** to configure your key.
+
+1. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen). Find **General Application**. If it is missing, select **Initialize General Application**.
+2. If the **General Application** card has no key, select **Create API Key** first. Copy an authorized application API key, or choose **Manage Keys → Create** to make a separate key for this Dify workspace. Set expiry and API/usage restrictions as needed for a separate key. Do not use a platform management token.
+3. In the provider's **Configure** dialog, paste the raw API token into the secret API-key field, without `Bearer` or quotes, and click **Save**. Saving reads `/v1/models` only; it never generates text or embeddings.
 
 ![Copy a key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/3f711095cb4dc317a32e3b6bc1e8659d6a112019/_assets/tutorial/get-api-key-en.png)
 
