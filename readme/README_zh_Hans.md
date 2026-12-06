@@ -2,16 +2,25 @@
 
 在 Dify 中使用 Ace Data Cloud 的聊天、向量和音频模型。在 **Model Provider** 保存 API Key 后，就能在 LLM 节点、知识库或音频设置中选择模型。
 
-[GitHub 正式包](https://github.com/AceDataCloud/ModelProviderDify/releases/latest)包含 104 个聊天、2 个向量、2 个语音合成和 2 个语音转写预设。当前 Dify 市场签名包预置 GPT-4.1 mini，也支持手动添加聊天模型。
-
 [English](https://github.com/AceDataCloud/ModelProviderDify/blob/main/README.md) · [官方市场安装](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) · [下载工作流](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/main/docs/quickstart.dify.yml)
 
 ## 1. 安装并配置供应商
 
-1. 在 Dify Marketplace 安装 [Ace Data Cloud](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud)。若使用作者包，请选择 **Plugins → Install Plugins → Local Package**。然后打开 **Integrations → Model Provider → Ace Data Cloud**。
-2. 登录 [Ace Data Cloud → 我的应用](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)。找到 **通用应用**。若没有该卡片，选择 **初始化通用应用**。
-3. 如果 **通用应用** 卡片上没有 Key，先点击 **创建 API Key**。复制已有获授权应用的 API Key，或在 **管理密钥 → 创建** 中建立本工作区专用 Key；单独创建时按需设置有效期、API 与用量限制。不要使用平台管理 Token。
-4. 在供应商 **Configure** 窗口的保密字段粘贴原始 Token，不加 `Bearer` 或引号，点一次 **Save**。保存只读取 `/v1/models`，不会生成聊天内容或向量。
+### 从 Dify Marketplace 安装
+
+在 Dify Marketplace 打开 [Ace Data Cloud](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud)，选择 **Install（安装）** 和目标工作区。 市场版预置 GPT-4.1 mini，也可手动添加聊天模型。
+
+### 本地安装
+
+若工作区允许安装本地包，从 [GitHub Releases](https://github.com/AceDataCloud/ModelProviderDify/releases/latest) 下载 `.difypkg`。在 Dify 选择 **Plugins → Install Plugins → Local Package**，上传下载的文件。 此包包含完整目录，共有 104 个聊天、2 个向量、2 个语音合成和 2 个语音转写预设。
+
+### 配置模型供应商
+
+打开 **Integrations → Model Provider → Ace Data Cloud**，按以下步骤保存凭据。
+
+1. 登录 [Ace Data Cloud → 我的应用](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)。找到 **通用应用**。若没有该卡片，选择 **初始化通用应用**。
+2. 如果 **通用应用** 卡片上没有 Key，先点击 **创建 API Key**。复制已有获授权应用的 API Key，或在 **管理密钥 → 创建** 中建立本工作区专用 Key；单独创建时按需设置有效期、API 与用量限制。不要使用平台管理 Token。
+3. 在供应商 **Configure** 窗口的保密字段粘贴原始 Token，不加 `Bearer` 或引号，点一次 **Save**。保存只读取 `/v1/models`，不会生成聊天内容或向量。
 
 ![复制已有 Key 或打开管理密钥](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/3f711095cb4dc317a32e3b6bc1e8659d6a112019/_assets/tutorial/get-api-key-en.png)
 
