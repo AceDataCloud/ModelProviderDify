@@ -4,7 +4,9 @@
 
 Use Ace Data Cloud chat, embedding and audio models in Dify. Add your API key under **Model Provider**, then select a model in an LLM node, Knowledge settings or the audio settings.
 
-[Simplified Chinese](README_zh_Hans.md) · [Install from Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) · [Download workflow](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/main/docs/quickstart.dify.yml)
+[Simplified Chinese](README_zh_Hans.md) · [Install from Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud)
+
+> **Run your first LLM workflow.** Install the plugin and configure your Ace API key. [Import the example workflow](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/v0.1.2/docs/quickstart.dify.yml) in Studio, select your credential, and choose **Test Run**. Choose GPT-4.1 mini and enter the example expenses. Its summary is in `summary_json`.
 
 ## 1. Install and authorize the provider
 
@@ -84,8 +86,6 @@ When the three nodes finish, `summary_json` should be valid JSON with the origin
 ```
 
 ![Actual successful expense-summary run](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/3f711095cb4dc317a32e3b6bc1e8659d6a112019/_assets/tutorial/06-result.png)
-
-[Download the importable workflow](https://github.com/AceDataCloud/ModelProviderDify/raw/refs/heads/main/docs/quickstart.dify.yml). Import it in Studio and configure your own key; it contains no credentials.
 
 ## Usage and costs
 

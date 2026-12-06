@@ -2,7 +2,9 @@
 
 在 Dify 中使用 Ace Data Cloud 的聊天、向量和音频模型。在 **Model Provider** 保存 API Key 后，就能在 LLM 节点、知识库或音频设置中选择模型。
 
-[English](https://github.com/AceDataCloud/ModelProviderDify/blob/main/README.md) · [官方市场安装](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) · [下载工作流](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/main/docs/quickstart.dify.yml)
+[English](https://github.com/AceDataCloud/ModelProviderDify/blob/main/README.md) · [官方市场安装](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud)
+
+> **第一次运行 LLM 工作流**：安装插件并配置 Ace API Key，在 Studio [导入示例工作流](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/v0.1.2/docs/quickstart.dify.yml)，选择凭据并点击 **Test Run**。选择 GPT-4.1 mini 并输入示例开支，在 `summary_json` 查看汇总。
 
 ## 1. 安装并配置供应商
 
@@ -80,8 +82,6 @@ Output 新增 `summary_json`，变量选择 **LLM → text**，类型为 String�
 ```
 
 ![真实成功的金额汇总结果](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/3f711095cb4dc317a32e3b6bc1e8659d6a112019/_assets/tutorial/06-result.png)
-
-[下载可导入工作流](https://github.com/AceDataCloud/ModelProviderDify/raw/refs/heads/main/docs/quickstart.dify.yml)。在 Studio 导入后配置自己的 Key，文件不含凭据。
 
 ## 用量与费用
 
