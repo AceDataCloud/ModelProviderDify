@@ -1,11 +1,10 @@
 app:
-  description: Three synthetic amounts → official Ace Data Cloud gpt-4.1-mini → structured
-    total. Fresh Marketplace reinstall verification.
+  description: Summarize expense items with GPT-4.1 mini.
   icon: null
   icon_background: null
   icon_type: emoji
   mode: workflow
-  name: Dify Marketplace POC 20261009 - Expense Summary
+  name: Ace Data Cloud Expense Summary
   use_icon_as_answer_icon: false
 dependencies: []
 kind: app

@@ -1,80 +1,42 @@
-<!-- Generated from docs/marketplace-guide.zh-Hans.md by scripts/render_marketplace_guides.py. -->
+<!-- Generated from readme/README_zh_Hans.md by AceDataCloud/Index plans/plugin-readme-audit/render_channel_readmes.py. -->
 
 # Ace Data Cloud Dify 模型供应商
 
-从 Dify Marketplace 安装 [Ace Data Cloud](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) 模型供应商。要试用完整模型目录，可从 [GitHub Releases](https://github.com/AceDataCloud/ModelProviderDify/releases)下载作者包，通过 **Plugins → Install → Local Package** 安装。
+在 Dify 中使用 Ace Data Cloud 的聊天、向量和音频模型。在 **Model Provider** 保存 API Key 后，就能在 LLM 节点、知识库或音频设置中选择模型。
 
-安装后保存 API Key，选择 **GPT-4.1 mini** 试用下方工作流。
+[GitHub 正式包](https://github.com/AceDataCloud/ModelProviderDify/releases/latest)包含 104 个聊天、2 个向量、2 个语音合成和 2 个语音转写预设。当前 Dify 市场签名包预置 GPT-4.1 mini，也支持手动添加聊天模型。
 
-[English](README.md) · [官方市场安装入口](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud)
+[English](README.md) · [官方市场安装](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) · [下载工作流](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/main/docs/quickstart.dify.yml)
 
-## 1. 安装模型插件
+## 1. 安装并配置供应商
 
-在 Dify 中打开 **Integrations（集成）→ Model Provider（模型供应商）→ Ace Data Cloud**。
+1. 在 Dify Marketplace 安装 [Ace Data Cloud](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud)。若使用作者包，请选择 **Plugins → Install Plugins → Local Package**。然后打开 **Integrations → Model Provider → Ace Data Cloud**。
+2. 登录 [Ace Data Cloud → 我的应用](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen)。找到 **通用应用**。若没有该卡片，选择 **初始化通用应用**。
+3. 如果 **通用应用** 卡片上没有 Key，先点击 **创建 API Key**。复制已有获授权应用的 API Key，或在 **管理密钥 → 创建** 中建立本工作区专用 Key；单独创建时按需设置有效期、API 与用量限制。不要使用平台管理 Token。
+4. 在供应商 **Configure** 窗口的保密字段粘贴原始 Token，不加 `Bearer` 或引号，点一次 **Save**。保存只读取 `/v1/models`，不会生成聊天内容或向量。
 
-## 2. 在 Applications 创建独立的 Dify 用途 Key
+![复制已有 Key 或打开管理密钥](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/3f711095cb4dc317a32e3b6bc1e8659d6a112019/_assets/tutorial/get-api-key-en.png)
 
-1. 登录 [Ace Data Cloud → 我的应用](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen)，找到 **通用应用**。如果卡片上没有 Key，先点击 **创建 API Key**。
-2. 建议为这个 Dify 工作区创建独立 Key：点 **②管理密钥 → 创建**，名称可填 `Dify workspace`。如果已有获授权的 consumer Key，可用图中 **①** 复制所选 Key。
+通用应用 Key 受账号服务权限限制，专用 Key 的范围更窄。设置 Allowed APIs 时，允许 `/v1/models`，以及要使用的 `/v1/chat/completions`、`/v1/messages`、`/v1/embeddings`、`/v1/audio/speech` 或 `/v1/audio/transcriptions`。运行前确认权限和余额；保存超时应先检查已有凭据。
 
-![复制Key与管理密钥入口](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/3f711095cb4dc317a32e3b6bc1e8659d6a112019/_assets/tutorial/get-api-key-en.png)
+![创建独立的 Dify 应用 Key](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/3f711095cb4dc317a32e3b6bc1e8659d6a112019/_assets/tutorial/create-api-key-en.png)
 
-3. 设置合适的过期、用量和 API 限制，点 **创建**，再回密钥列表或应用页复制 Token。独立 Key 便于只撤销这一个集成，而不用轮换其他集成的 Key。
+![Dify 模型供应商中的 Ace Data Cloud](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/44238d0b83a89583ba95beded66a620a39632e0f/_assets/tutorial/native-20261020/01-native-provider-configured.png)
 
-![创建独立的Dify Key](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/3f711095cb4dc317a32e3b6bc1e8659d6a112019/_assets/tutorial/create-api-key-en.png)
+## 2. 选择模型
 
-通用应用 Key 可用于账号有权使用的多个服务；专用 Key 仅限对应服务。首次运行前确认 `gpt-4.1-mini` 权限和余额。启用 Allowed APIs 时，要允许统一模型列表 `/v1/models` 及聊天接口 `/v1/chat/completions`。Dify 只贴 Token 字符串，不加 `Bearer `、引号，也不要用平台管理 Token。
+- **聊天：**在 LLM 节点或 **Default Models → System Reasoning Model** 中选 Ace Data Cloud，搜索需要的模型 ID，例如 `gpt-6.2-astra`、`gpt-6.2-sol`、Claude 或 Gemini。只选择模型而不运行工作流，不会调用模型。
+- **向量：**在知识库或默认 Embedding 选择器中选 Ace Data Cloud 向量模型。保存凭据只读；文档索引或实际检索会产生 Embedding API 用量。
+- **语音：**文字转语音可选 `tts-1`、`tts-1-hd` 及公开音色；语音转写可选 `whisper-1`、`gpt-transcribe`。实际合成或转写上传文件会产生 API 用量，保存凭据不运行这两种操作。
+- **图片输入：**公开目录声明支持 vision 的聊天模型会开启 Dify 图片输入。`gpt-4o-image` 属于公开 Chat Completions 模型，因此保留在聊天列表中。仅图片、音频和视频生成接口走对应的 Dify 工具入口。
 
-## 3. 在 Dify 添加模型
+插件依据每个模型的公开端点绑定选择 Chat Completions 或 Messages 协议，不按名字或厂商猜测。仅支持 Messages 的模型，例如 `claude-sonnet-5-5`，使用 `/v1/messages` 和 Ace Bearer 凭据。公开目录未提供上下文窗口与工具调用元数据；插件不猜测这些字段，也不把厂商参考价格当作账号价格。最大输出默认 1,024 Token，是可调整的请求设置，不是模型能力上限；请遵守所选模型的当前文档限制。
 
-### 保存 API Key 后选择模型
+**Add Model** 仍支持显式自定义模型。填写准确的模型 ID 与类型。已有自定义上下文、输出长度和能力设置优先，包括主动关闭图片输入的配置。仅对支持工具调用的模型开启该功能。插件不会自动替换模型，也不会自动重试付费请求。
 
-1. 打开 **Integrations → Model Provider → Ace Data Cloud → Configure**。在凭据窗口中按提示填写易识别的名称，把自己的 **Ace Data Cloud API key** 粘贴到保密 API-key 字段。只粘贴 Token，不用管理凭据，也不加 `Bearer ` 前缀。
-2. 点一次 **Save**。保存通过只读 `/v1/models` 检查访问权限，不生成模型内容。如果保存超时，先检查现有命名凭据，再决定是否重试。
+## 3. 连接 Start → LLM → Output
 
-![2026年10月20日Ace Data Cloud0.0.4原生凭据保存后的真实已配置状态](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/44238d0b83a89583ba95beded66a620a39632e0f/_assets/tutorial/native-20261020/01-native-provider-configured.png)
-
-这张原图展示保存后的已配置结果，不展示输入 Key 的动作，也没有 Key 值。
-
-3. 如需先检查原生选择器而不运行工作流，打开 **Default Models**，展开 **System Reasoning Model**，选择 **Ace Data Cloud → GPT-4.1 mini**。下面实拍的是原生设置选择器，不是 LLM 节点运行截图。
-
-![原生模型选择器：保留半透明popover过渡的真实原图](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/44238d0b83a89583ba95beded66a620a39632e0f/_assets/tutorial/native-20261020/02-native-model-picker.png)
-
-popover处于真实半透明过渡帧，不能当作稳定截图；[验收摘要](https://github.com/AceDataCloud/ModelProviderDify/blob/88bf2f25e5c50a0194aadb9e12ed21aea1d3ea89/_assets/tutorial/native-20261020/acceptance.json)另行记录了实际 provider/model 元数据与真实点击选择结果。
-
-![GPT-4.1 mini在未保存设置草稿中选中：真实过渡帧](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/44238d0b83a89583ba95beded66a620a39632e0f/_assets/tutorial/native-20261020/03-native-model-draft-selected.png)
-
-后一张选择器原图也保留过渡半透明。点 **Cancel** 可退出这次检查而不保存工作区默认模型；本次验收停在未保存、未运行的选择草稿。之后在自己的工作流 LLM 节点中选择同一 **Ace Data Cloud → GPT-4.1 mini** 预设，再决定是否运行。
-
-预设采用128,000 Token上下文和1,024 Token最大输出，默认关闭图片与工具调用；仍需对应模型权限和余额。若账号无法使用该模型，可通过自定义方式添加目录中确实可用的模型，插件不会自动换模型。
-
-这是 Dify 命名模型供应商使用的标准插件机制。市场安装不表示 Dify Cloud 或新建自部署工作区会默认安装 Ace；本次更新不改生产默认配置。
-
-### 可选自定义模型及较旧的已安装版本
-
-已安装版本早于 0.0.4，或需要其他自定义模型时，使用下面已有路径；升级后仍然支持。
-
-进入 **Integrations → Model Provider → Ace Data Cloud → Add Model**：
-
-| 字段 | 首跑填写 |
-|---|---|
-| Model ID（模型 ID） | `gpt-4.1-mini` |
-| Model Type（模型类型） | LLM |
-| Authorization Name（授权名称） | `Ace Data Cloud` |
-| API key | 自己复制的 API Token |
-| Context token limit（上下文限制） | `128000` |
-| Maximum output tokens（最大输出） | `1024` |
-| Tool calling（工具调用） | Disabled（禁用） |
-| Streaming tool calls（流式工具调用） | Disabled |
-| Image input（图片输入） | Disabled |
-
-点 **Add（添加）**。插件已经配置接口地址和 Chat Completions 模式，不用再填 Base URL。保存只查询模型列表，不生成付费内容。
-
-![历史自定义模型窗口：Dify CE 1.17.1，2026年10月9日](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/3f711095cb4dc317a32e3b6bc1e8659d6a112019/_assets/tutorial/02-authorize.png)
-
-## 4. 连接 Start → LLM → Output
-
-此示例将金额汇总为 JSON。运行会按账号当前 API 价格计费。
+此示例使用 GPT-4.1 mini 将金额汇总为 JSON。运行会按账号当前 API 价格计费。
 
 进入 **Studio → Create → Create from Blank → Workflow**，命名为 `Expense summary`。用 **+** 添加 LLM 和 Output 节点，将右侧连接点依次连为 **Start → LLM → Output**。
 
@@ -96,7 +58,7 @@ Output 新增 `summary_json`，变量选择 **LLM → text**，类型为 String�
 
 ![输出模型文本](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/3f711095cb4dc317a32e3b6bc1e8659d6a112019/_assets/tutorial/05-output.png)
 
-## 5. 实际运行并核对结果
+## 4. 实际运行并核对结果
 
 点 **Test Run**，在 **Expenses JSON** 中粘贴：
 
@@ -114,30 +76,17 @@ Output 新增 `summary_json`，变量选择 **LLM → text**，类型为 String�
 
 [下载可导入工作流](https://github.com/AceDataCloud/ModelProviderDify/raw/refs/heads/main/docs/quickstart.dify.yml)。在 Studio 导入后配置自己的 Key，文件不含凭据。
 
-## 10月20日实际验证了什么
+## 用量与费用
 
-| 验收项 | 记录结果 |
+插件免费，聊天、向量与音频请求按 Ace Data Cloud 账号当前价格计费。插件没有提供固定价格，Dify 可能显示零估算；**零估算不等于 API 免费**，实际以账号用量账单为准。按请求计费的图片聊天也不能冒充 Token 单价。
+
+| 问题 | 检查 |
 |---|---|
-| 安装 | Provider0.0.4普通签名 Marketplace安装；exact package identifier与verified状态读回。 |
-| 原生凭据 | 唯一一次Save返回201；独立只读DB检查命名记录为1且active指向匹配，没有选择凭据值。 |
-| 模型选择 | 原生元数据包含Ace / `gpt-4.1-mini`，真实点击选择器并在未保存设置草稿中显示选中。 |
-| 边界 | 没有模型/生成请求、响应mock、复用用户profile/cookie或提交工作区默认模型；临时fixture已正常清理。 |
+| 只看到 GPT-4.1 mini | 安装包含完整目录的作者包，或检查 Dify 市场是否可升级。 |
+| 无法保存模型 | 精确模型 ID 和类型、Key 有效期、服务权限与 Allowed APIs。 |
+| 401/403 | Key 权限、内容策略、余额；不要发送 Key 给客服。 |
+| 429 | 等待并降低并发；插件不自动重试。 |
+| 超时或服务错误 | 重发付费请求前先检查原请求记录。 |
+| Embedding 输入过长 | 显式缩短或切分文档；插件不会静默截断输入。 |
 
-[公开脱敏记录与原图哈希](https://github.com/AceDataCloud/ModelProviderDify/blob/88bf2f25e5c50a0194aadb9e12ed21aea1d3ea89/_assets/tutorial/native-20261020/acceptance.json)证明正常安装和原生接入，不代表默认预装、Dify Cloud、收费推理、唯一账单或渠道归因通过。本次没有新建专用Applications Token。02/03原图如实保留过渡半透明，没有为美观再开环境或重跑已成功的Save。
-
-## 常见问题与费用
-
-| 现象 | 检查方法 |
-|---|---|
-| 保存模型失败 | 核对精确模型 ID、生成 API Token、过期时间、服务权限、Allowed APIs。 |
-| LLM 下拉框没有模型 | 0.0.4 保存供应商 Key 后检查预设模型权限；0.0.3 先添加自定义模型。 |
-| 401/403 | 检查 Key、权限、内容限制及余额；反馈时不要发送 Key。 |
-| 429 | 稍后再试并降低并发。 |
-| 超时/5xx | 重提前先看请求历史；插件不自动重试付费调用。 |
-| 出现 Markdown 或总额错误 | 保留 JSON 提示并核对结果；用于业务计算前需要独立校验模型答案。 |
-
-插件免费，API 按当前服务价格计费。Dify 因未配置固定价格可能显示估价为零，真实扣费以 Ace Data Cloud 用量页为准。请求发往 `api.acedata.cloud`，详见[隐私说明](https://github.com/AceDataCloud/ModelProviderDify/blob/main/PRIVACY.md)。
-
-本插件支持 Chat Completions；Responses-only 等其他协议、图片生成、向量及音视频接口不是此处的聊天模型。只有模型确实支持时，再开启图片或工具调用。
-
-[源码](https://github.com/AceDataCloud/ModelProviderDify) · [问题反馈](https://github.com/AceDataCloud/ModelProviderDify/issues) · dev@acedata.cloud
+请求固定发往 `api.acedata.cloud`。参见[隐私政策](https://github.com/AceDataCloud/ModelProviderDify/blob/main/PRIVACY.md)。[问题反馈](https://github.com/AceDataCloud/ModelProviderDify/issues) · dev@acedata.cloud
