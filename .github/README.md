@@ -2,6 +2,8 @@
 
 # Ace Data Cloud model provider: your first Dify workflow
 
+This walkthrough covers the currently published Marketplace 0.0.4 release. The [author package 0.0.9](https://github.com/AceDataCloud/ModelProviderDify/releases/tag/v0.0.9) contains 104 chat model presets plus embedding and audio models. Use **Local Package** where your workspace allows author packages. After installation, choose **Ace Data Cloud** in an LLM node to see its chat presets.
+
 Install **Ace Data Cloud** as a Dify model provider, save an API key, and select **GPT-4.1 mini**. The preset supplies the endpoint and conservative limits, so you do not have to type a Base URL, model ID or capability settings. Start with the no-inference setup below; the optional expense-workflow example is historical.
 
 **Verified setup, October 20, 2026 (UTC+8):** Dify CE 1.17.1 with the ordinary signed Marketplace **0.0.4** package passed native credential saving and real model-picker selection without running a model. Three original captures and a [sanitized acceptance record](https://github.com/AceDataCloud/ModelProviderDify/blob/88bf2f25e5c50a0194aadb9e12ed21aea1d3ea89/_assets/tutorial/native-20261020/acceptance.json) are public below. The Applications illustrations were captured on October 9 (UTC+8; October 8 UTC); the older workflow/result images are dated October 9.
