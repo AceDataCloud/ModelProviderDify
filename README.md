@@ -1,14 +1,14 @@
-# Ace Data Cloud model provider for Dify
+# Ace Data Cloud for Dify
 
-Install **Ace Data Cloud**, save one provider API key, and select any published chat model in an LLM node, an embedding model in Knowledge settings, or speech/transcription models in the corresponding audio settings. The complete typed catalog is included in the plugin: GPT, Claude, Gemini, Grok, DeepSeek, GLM, Kimi and other published chat models. It is not limited to GPT-4.1 mini. Existing custom models and workflow model IDs remain supported; upgrading does not change your workspace defaults.
+Use Ace Data Cloud chat, embedding and audio models in Dify. Add your API key under **Model Provider**, then select a model in an LLM node, Knowledge settings or the audio settings.
 
-**Catalog and versions:** The full catalog includes 104 chat, 2 embedding, 2 speech and 2 transcription presets generated from the public Ace catalog. Older installations such as 0.0.4 include GPT-4.1 mini and custom models. Check your installed version and the [Dify Marketplace release](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud).
+The catalog includes models for chat, embeddings, text-to-speech and speech-to-text. To see the full catalog, install the latest author package from [GitHub Releases](https://github.com/AceDataCloud/ModelProviderDify/releases).
 
 [Simplified Chinese](https://github.com/AceDataCloud/ModelProviderDify/blob/main/readme/README_zh_Hans.md) · [Install from Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) · [Source](https://github.com/AceDataCloud/ModelProviderDify)
 
 ## 1. Install and authorize the provider
 
-1. Open the Marketplace entry, confirm **Ace Data Cloud** by **acedatacloud**, click **Install**, and select your workspace. If your workspace allows author packages, you can also install a `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/ModelProviderDify/releases) through **Plugins → Install → Local Package**. Open **Integrations → Model Provider → Ace Data Cloud**.
+1. Install [Ace Data Cloud](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) from Dify Marketplace. To use an author package, open **Plugins → Install → Local Package**. Then open **Integrations → Model Provider → Ace Data Cloud**.
 2. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen). Find **General Application**.
 3. If the **General Application** card has no key, select **Create API Key** first. Copy an authorized application API key, or choose **Manage Keys → Create** to make a separate key for this Dify workspace. Set expiry and API/usage restrictions as needed for a separate key. Do not use a platform management token.
 4. In the provider's **Configure** dialog, paste the raw API token into the secret API-key field, without `Bearer` or quotes, and click **Save**. Saving reads `/v1/models` only; it never generates text or embeddings.
@@ -28,21 +28,11 @@ The plugin chooses Chat Completions or Messages using each model's published end
 
 For an explicitly configured model, **Add Model** remains available. Use the exact model ID and appropriate type. Existing custom context/output limits and feature settings take precedence, including a deliberate disabled image-input setting. Enable tool calling only for a model that supports it. There is no automatic replacement model or paid retry.
 
-## 3. Keep the catalog current
+## Example workflow
 
-Dify's native model picker reads the installed plugin's model declarations. Upgrade the plugin after a new Marketplace version is published. Installing from Marketplace does not make Ace a default provider in Dify Cloud or new self-hosted deployments.
+## 3. Create Start → LLM → Output
 
-The source repository's daily **Sync published model catalog** job reads the [public chat directory](https://platform.acedata.cloud/api/v1/models/) and [typed model catalog](https://platform.acedata.cloud/api/v1/models/catalog/), regenerates every chat, embedding, speech and transcription declaration, validates SDK registration and coverage, and opens a bot PR with a version bump when the catalog changes. Source review and official Marketplace review still apply. A new supported model can also be added through the custom-model form while an updated package is under review.
-
-For maintainers: `python scripts/sync_model_catalog.py --refresh` refreshes the complete snapshot; `python scripts/sync_model_catalog.py --check` checks reproducibility without network access. Do not hand-edit generated model YAMLs. The separate Marketplace 0.0.4 walkthroughs in `docs/marketplace-guide.*.md` generate the GitHub views with `python scripts/render_marketplace_guides.py`.
-
-## Historical workflow example
-
-The example below uses GPT-4.1 mini because that was the model selected for the October 9, 2026 demonstration. It is one example, not the provider's model limit. The historical images do not show or prove the new full catalog. Running the workflow uses current account pricing.
-
-## 4. Create Start → LLM → Output
-
-The expense-workflow example and its result images below are from October 9,2026. They were not rerun for the October 20 setup acceptance. Running the model in step5 uses your account’s current service pricing.
+The example uses GPT-4.1 mini to summarize expenses as JSON. Running it uses your account’s current API pricing.
 
 In **Studio**, click **Create → Create from Blank → Workflow**. Name it `Expense summary`. Add an **LLM** node and an **Output** node using **+**, and drag the connectors in this order:
 
@@ -66,7 +56,7 @@ In **Output**, add an output named `summary_json` and select **LLM → text** (S
 
 ![Return the LLM text](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/3f711095cb4dc317a32e3b6bc1e8659d6a112019/_assets/tutorial/05-output.png)
 
-## 5. Run and compare the result
+## 4. Run and compare the result
 
 Click **Test Run**, paste this into **Expenses JSON**, then click **Start Run**:
 
@@ -84,15 +74,13 @@ When the three nodes finish, `summary_json` should be valid JSON with the origin
 
 [Download the importable workflow](https://github.com/AceDataCloud/ModelProviderDify/raw/refs/heads/main/docs/quickstart.dify.yml). Import it in Studio and configure your own key; it contains no credentials.
 
-## Verification and cost
-
-The [October 20, 2026 acceptance record](https://github.com/AceDataCloud/ModelProviderDify/blob/88bf2f25e5c50a0194aadb9e12ed21aea1d3ea89/_assets/tutorial/native-20261020/acceptance.json) proved ordinary signed Marketplace 0.0.4 installation, one credential Save, and selection of its single preset in an unsaved, unrun Dify CE 1.17.1 draft. It is historical evidence, not a new Dify Cloud or 0.0.6 full-catalog UI/inference test.
+## Usage and costs
 
 The plugin is free. Chat, embedding and audio API calls are billed at your account's current Ace Data Cloud prices. Dify may show a zero estimate because this plugin supplies no static price; **zero estimate does not mean free API usage**. The account usage ledger is authoritative. Per-request image-chat prices cannot be represented as token prices.
 
 | Problem | Check |
 |---|---|
-| Only GPT-4.1 mini appears | Check the installed plugin version; 0.0.4 contains only one preset. Upgrade after official publication. |
+| Only GPT-4.1 mini appears | Install the full-catalog author package or check for a Marketplace upgrade. |
 | A model cannot be saved | Exact model ID and type, key expiry, service access and Allowed APIs. |
 | 401/403 | Key permissions, content policy and balance. Never send the key in a support message. |
 | 429 | Wait and reduce concurrency; this plugin does not retry automatically. |
