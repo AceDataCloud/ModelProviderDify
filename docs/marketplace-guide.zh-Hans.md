@@ -1,16 +1,14 @@
-# Ace Data Cloud 模型供应商：手把手跑通第一个 Dify 工作流
+# Ace Data Cloud Dify 模型供应商
 
-本教程对应当前正式市场版 0.0.4。[0.0.9 作者包](https://github.com/AceDataCloud/ModelProviderDify/releases/tag/v0.0.9)包含 104 个聊天预设及向量、语音模型。工作区允许作者包时，可通过 **Local Package（本地安装包）**安装，然后在 LLM 节点选择 **Ace Data Cloud** 查看聊天预设。
+从 Dify Marketplace 安装 [Ace Data Cloud](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) 模型供应商。要试用完整模型目录，可从 [GitHub Releases](https://github.com/AceDataCloud/ModelProviderDify/releases)下载作者包，通过 **Plugins → Install → Local Package** 安装。
 
-安装 **Ace Data Cloud 模型供应商**，保存 API Key，再选择 **GPT-4.1 mini**。预设已提供接口地址和保守参数，不用手填 Base URL、模型 ID 或能力开关。先完成下方不运行模型的接入步骤；金额汇总工作流是可选的历史示例。
-
-**2026年10月20日真实接入验收：**Dify CE1.17.1正常签名安装 Marketplace **0.0.4** 后，原生凭据保存与实际模型选择通过，没有运行模型。下方公开三张原图和[脱敏验收摘要](https://github.com/AceDataCloud/ModelProviderDify/blob/88bf2f25e5c50a0194aadb9e12ed21aea1d3ea89/_assets/tutorial/native-20261020/acceptance.json)。Applications操作示意图为北京时间10月9日旧图（UTC时间为10月8日），工作流/结果图为10月9日历史实拍。
+安装后保存 API Key，选择 **GPT-4.1 mini** 试用下方工作流。
 
 [English](marketplace-guide.en.md) · [官方市场安装入口](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud)
 
 ## 1. 安装模型插件
 
-打开上方市场入口，确认 **Ace Data Cloud**、发布者 **Ace Data Cloud（acedatacloud）**，点 **Install** 并选择工作区。回到 Dify 的 **Integrations（集成）→ Model Provider（模型供应商）**，应能看到 **Ace Data Cloud**。这是模型插件，不在 Tools 工具列表中。
+在 Dify 中打开 **Integrations（集成）→ Model Provider（模型供应商）→ Ace Data Cloud**。
 
 ## 2. 在 Applications 创建独立的 Dify 用途 Key
 
@@ -23,13 +21,11 @@
 
 ![创建独立的Dify Key](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/3f711095cb4dc317a32e3b6bc1e8659d6a112019/_assets/tutorial/create-api-key-en.png)
 
-Applications旧图展示已有密钥管理流程，图中的创建窗口当时已取消。这是操作指南，不是新建 Key 的验收证明。10月20日接入验收使用的是既有获授权 consumer API credential，没有新建专用 Applications Token。
-
 通用应用 Key 可用于账号有权使用的多个服务；专用 Key 仅限对应服务。首次运行前确认 `gpt-4.1-mini` 权限和余额。启用 Allowed APIs 时，要允许统一模型列表 `/v1/models` 及聊天接口 `/v1/chat/completions`。Dify 只贴 Token 字符串，不加 `Bearer `、引号，也不要用平台管理 Token。
 
 ## 3. 在 Dify 添加模型
 
-### 0.0.4：保存供应商 Key，再选择预设模型
+### 保存 API Key 后选择模型
 
 1. 打开 **Integrations → Model Provider → Ace Data Cloud → Configure**。在凭据窗口中按提示填写易识别的名称，把自己的 **Ace Data Cloud API key** 粘贴到保密 API-key 字段。只粘贴 Token，不用管理凭据，也不加 `Bearer ` 前缀。
 2. 点一次 **Save**。保存通过只读 `/v1/models` 检查访问权限，不生成模型内容。如果保存超时，先检查现有命名凭据，再决定是否重试。
@@ -76,7 +72,7 @@ popover处于真实半透明过渡帧，不能当作稳定截图；[验收摘要
 
 ## 4. 连接 Start → LLM → Output
 
-以下金额汇总工作流及结果图是2026年10月9日历史示例，没有在10月20日接入验收中重跑。执行第5步模型请求时，会按账号当前服务价格计费。
+此示例将金额汇总为 JSON。运行会按账号当前 API 价格计费。
 
 进入 **Studio → Create → Create from Blank → Workflow**，命名为 `Expense summary`。用 **+** 添加 LLM 和 Output 节点，将右侧连接点依次连为 **Start → LLM → Output**。
 
@@ -126,8 +122,6 @@ Output 新增 `summary_json`，变量选择 **LLM → text**，类型为 String�
 | 边界 | 没有模型/生成请求、响应mock、复用用户profile/cookie或提交工作区默认模型；临时fixture已正常清理。 |
 
 [公开脱敏记录与原图哈希](https://github.com/AceDataCloud/ModelProviderDify/blob/88bf2f25e5c50a0194aadb9e12ed21aea1d3ea89/_assets/tutorial/native-20261020/acceptance.json)证明正常安装和原生接入，不代表默认预装、Dify Cloud、收费推理、唯一账单或渠道归因通过。本次没有新建专用Applications Token。02/03原图如实保留过渡半透明，没有为美观再开环境或重跑已成功的Save。
-
-本源码仓指南可能新于已发布的不可变0.0.4市场包内README。本次只更新文档，不重包或替换已有0.0.4。
 
 ## 常见问题与费用
 

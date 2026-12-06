@@ -1,16 +1,14 @@
-# Ace Data Cloud model provider: your first Dify workflow
+# Ace Data Cloud for Dify
 
-This walkthrough covers the currently published Marketplace 0.0.4 release. The [author package 0.0.9](https://github.com/AceDataCloud/ModelProviderDify/releases/tag/v0.0.9) contains 104 chat model presets plus embedding and audio models. Use **Local Package** where your workspace allows author packages. After installation, choose **Ace Data Cloud** in an LLM node to see its chat presets.
+Install [Ace Data Cloud](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) to add its model provider. To try the full model catalog, install a package from [GitHub Releases](https://github.com/AceDataCloud/ModelProviderDify/releases) using **Plugins → Install → Local Package**.
 
-Install **Ace Data Cloud** as a Dify model provider, save an API key, and select **GPT-4.1 mini**. The preset supplies the endpoint and conservative limits, so you do not have to type a Base URL, model ID or capability settings. Start with the no-inference setup below; the optional expense-workflow example is historical.
-
-**Verified setup, October 20, 2026 (UTC+8):** Dify CE 1.17.1 with the ordinary signed Marketplace **0.0.4** package passed native credential saving and real model-picker selection without running a model. Three original captures and a [sanitized acceptance record](https://github.com/AceDataCloud/ModelProviderDify/blob/88bf2f25e5c50a0194aadb9e12ed21aea1d3ea89/_assets/tutorial/native-20261020/acceptance.json) are public below. The Applications illustrations were captured on October 9 (UTC+8; October 8 UTC); the older workflow/result images are dated October 9.
+After installation, save an API key and choose **GPT-4.1 mini** to use the workflow example below.
 
 [Simplified Chinese](marketplace-guide.zh-Hans.md) · [Install from Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud)
 
 ## 1. Install the model provider
 
-Open the Marketplace link above, check **Ace Data Cloud**, published by **Ace Data Cloud (`acedatacloud`)**, click **Install**, and choose your workspace. In Dify, open **Integrations → Model Provider**. You should see **Ace Data Cloud**. This is a model provider; do not look for it under Tools.
+In Dify, open **Integrations → Model Provider → Ace Data Cloud**.
 
 ## 2. Create a dedicated Dify key in Applications
 
@@ -29,7 +27,7 @@ A general-application key can access multiple services your account is entitled 
 
 ## 3. Add the model in Dify
 
-### Version 0.0.4: one provider key, then select the preset
+### Save the API key and select a model
 
 1. Open **Integrations → Model Provider → Ace Data Cloud → Configure**. In the credential dialog, enter a recognizable name if requested and paste your **Ace Data Cloud API key** into the secret API-key field. Use the token only, not a management credential or `Bearer ` prefix.
 2. Click **Save** once. Saving checks access through read-only `/v1/models`; it does not generate a model response. If saving times out, check the existing credential before trying again.
@@ -76,7 +74,7 @@ Click **Add**. The API endpoint and Chat Completions mode are supplied by the pl
 
 ## 4. Create Start → LLM → Output
 
-The expense-workflow example and its result images below are from October 9,2026. They were not rerun for the October 20 setup acceptance. Running the model in step5 uses your account’s current service pricing.
+This example summarizes expenses as JSON. Running it uses your account’s current API pricing.
 
 In **Studio**, click **Create → Create from Blank → Workflow**. Name it `Expense summary`. Add an **LLM** node and an **Output** node using **+**, and drag the connectors in this order:
 
