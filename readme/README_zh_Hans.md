@@ -2,14 +2,14 @@
 
 安装 **Ace Data Cloud**，保存一次供应商 API Key，即可在 LLM 节点选择公开聊天模型，在知识库中选择向量模型，或在对应音频设置中选择语音与转写模型。插件包含完整的公开类型目录，覆盖 GPT、Claude、Gemini、Grok、DeepSeek、GLM、Kimi 等已发布聊天模型，范围不限于 GPT-4.1 mini。已有自定义模型、工作流模型 ID 与工作区默认设置会保留。
 
-**0.0.7 目录更新：**完整目录、Embedding、语音与转写入口属于此版本。请核对工作区已安装版本与[官方市场版本](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud)；源码 PR 或包验证通过不代表已正式上架。0.0.7 版本根据当时的公开目录快照包含 104 个聊天、2 个向量、2 个语音合成和 2 个转写模型，共 110 个。此前验证过的市场 0.0.4 只有 GPT-4.1 mini 一个预置模型；源码或本地安装包不代表官方市场已批准。
+**目录与版本：**当前源码版 0.0.9 内置 104 个聊天、2 个向量、2 个语音合成和 2 个转写模型；完整目录从 Ace 公开接口生成。已发布的 [Dify Marketplace 0.0.4](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) 内置 GPT-4.1 mini 并支持自定义模型。使用完整预设前请核对工作区所装版本。
 
 [English](https://github.com/AceDataCloud/ModelProviderDify/blob/main/README.md) · [官方市场安装](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) · [源码](https://github.com/AceDataCloud/ModelProviderDify)
 
 ## 1. 安装并配置供应商
 
 1. 在市场确认 **Ace Data Cloud**、作者 **acedatacloud**，点击 **Install** 并选择工作区。打开 **Integrations → Model Provider → Ace Data Cloud**。这是模型供应商，不在 Tools 列表里。
-2. 登录 [Ace Data Cloud → 我的应用](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen&utm_content=modelproviderdify_readme_api_key)。找到**通用应用**。
+2. 登录 [Ace Data Cloud → 我的应用](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)。找到**通用应用**。
 3. 如果 **通用应用** 卡片上没有 Key，先点击 **创建 API Key**。复制已有获授权应用的 API Key，或在 **管理密钥 → 创建** 中建立本工作区专用 Key；单独创建时按需设置有效期、API 与用量限制。不要使用平台管理 Token。
 4. 在供应商 **Configure** 窗口的保密字段粘贴原始 Token，不加 `Bearer` 或引号，点一次 **Save**。保存只读取 `/v1/models`，不会生成聊天内容或向量。
 
