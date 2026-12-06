@@ -2,20 +2,24 @@
 
 Use Ace Data Cloud chat, embedding and audio models in Dify. Add your API key under **Model Provider**, then select a model in an LLM node, Knowledge settings or the audio settings.
 
-The catalog includes models for chat, embeddings, text-to-speech and speech-to-text. To see the full catalog, install the latest author package from [GitHub Releases](https://github.com/AceDataCloud/ModelProviderDify/releases).
+The full catalog in [GitHub Releases](https://github.com/AceDataCloud/ModelProviderDify/releases/latest) includes 104 chat, 2 embedding, 2 text-to-speech and 2 speech-to-text presets. The current signed Marketplace package has the GPT-4.1 mini preset and supports adding a custom chat model.
 
-[Simplified Chinese](https://github.com/AceDataCloud/ModelProviderDify/blob/main/readme/README_zh_Hans.md) · [Install from Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) · [Source](https://github.com/AceDataCloud/ModelProviderDify)
+[Simplified Chinese](https://github.com/AceDataCloud/ModelProviderDify/blob/main/readme/README_zh_Hans.md) · [Install from Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) · [Download workflow](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/main/docs/quickstart.dify.yml)
 
 ## 1. Install and authorize the provider
 
-1. Install [Ace Data Cloud](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) from Dify Marketplace. To use an author package, open **Plugins → Install → Local Package**. Then open **Integrations → Model Provider → Ace Data Cloud**.
-2. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen). Find **General Application**.
+1. Install [Ace Data Cloud](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) from Dify Marketplace. To use an author package, open **Plugins → Install Plugins → Local Package**. Then open **Integrations → Model Provider → Ace Data Cloud**.
+2. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen). Find **General Application**. If it is missing, select **Initialize General Application**.
 3. If the **General Application** card has no key, select **Create API Key** first. Copy an authorized application API key, or choose **Manage Keys → Create** to make a separate key for this Dify workspace. Set expiry and API/usage restrictions as needed for a separate key. Do not use a platform management token.
 4. In the provider's **Configure** dialog, paste the raw API token into the secret API-key field, without `Bearer` or quotes, and click **Save**. Saving reads `/v1/models` only; it never generates text or embeddings.
 
-![Applications: copy a key or manage keys, historical October 9 2026 illustration](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/3f711095cb4dc317a32e3b6bc1e8659d6a112019/_assets/tutorial/get-api-key-en.png)
+![Copy a key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/3f711095cb4dc317a32e3b6bc1e8659d6a112019/_assets/tutorial/get-api-key-en.png)
 
 A general application key can access services your account is entitled to use; a service-specific key has narrower access. For restricted keys, permit `/v1/models` and the selected operation: `/v1/chat/completions`, `/v1/messages`, `/v1/embeddings`, `/v1/audio/speech` or `/v1/audio/transcriptions`. Confirm access and balance before running a workflow. If Save times out, inspect the existing credential before repeating it.
+
+![Create a separate application key](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/3f711095cb4dc317a32e3b6bc1e8659d6a112019/_assets/tutorial/create-api-key-en.png)
+
+![Ace Data Cloud in the Dify model provider settings](https://raw.githubusercontent.com/AceDataCloud/ModelProviderDify/44238d0b83a89583ba95beded66a620a39632e0f/_assets/tutorial/native-20261020/01-native-provider-configured.png)
 
 ## 2. Choose a model
 
@@ -27,8 +31,6 @@ A general application key can access services your account is entitled to use; a
 The plugin chooses Chat Completions or Messages using each model's published endpoint bindings, not its name or vendor. A Messages-only model such as `claude-sonnet-5-5` uses `/v1/messages` with the Ace Bearer credential. The catalog does not publish context-window or tool-calling metadata. The plugin leaves unknown context windows and pricing unset, and does not guess tool support from model names. Maximum output defaults to 1,024 tokens as an editable request setting; it is not an advertised model limit. Keep values within the selected model's current documented limits.
 
 For an explicitly configured model, **Add Model** remains available. Use the exact model ID and appropriate type. Existing custom context/output limits and feature settings take precedence, including a deliberate disabled image-input setting. Enable tool calling only for a model that supports it. There is no automatic replacement model or paid retry.
-
-## Example workflow
 
 ## 3. Create Start → LLM → Output
 
