@@ -29,7 +29,8 @@ def test_every_published_model_is_in_registered_dify_declaration():
         assert schema.pricing is None
         assert "context_size" not in {key.value for key in schema.model_properties}
     chat = {m.model for m in declared if m.model_type == ModelType.LLM}
-    assert {"gpt-6.2-astra", "gpt-6.2-sol", "gpt-4o-image"} <= chat
+    assert {"gpt-6.2-astra", "gpt-6.2-sol"} <= chat
+    assert {"gpt-4o-image", "gpt-4o-all", "gpt-5-all", "gpt-5.1-all"}.isdisjoint(chat)
     assert not any(m.startswith("text-embedding-") for m in chat)
 
 
